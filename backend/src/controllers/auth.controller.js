@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import cloudinary from "../lib/cloudinary.js";
 
 export const signup = async (req, res) => {
-  const { fullName, email, password } = req.body;
+  const { fullName, email, password, username, bio } = req.body;
   try {
     if (!fullName || !email || !password) {
       return res.status(400).json({ message: "All fields are required" });
@@ -25,6 +25,8 @@ export const signup = async (req, res) => {
       fullName,
       email,
       password: hashedPassword,
+      username,
+      bio,
     });
 
     if (newUser) {
@@ -37,6 +39,8 @@ export const signup = async (req, res) => {
         fullName: newUser.fullName,
         email: newUser.email,
         profilePic: newUser.profilePic,
+        username: newUser.username,
+        bio: newUser.bio,
       });
     } else {
       res.status(400).json({ message: "Invalid user data" });
@@ -87,7 +91,7 @@ export const logout = (req, res) => {
 
 export const updateProfile = async (req, res) => {
   try {
-    const { profilePic } = req.body;
+    const { profilePic, username, bio } = req.body;
     const userId = req.user._id;
 
     if (!profilePic) {
@@ -97,7 +101,7 @@ export const updateProfile = async (req, res) => {
     const uploadResponse = await cloudinary.uploader.upload(profilePic);
     const updatedUser = await User.findByIdAndUpdate(
       userId,
-      { profilePic: uploadResponse.secure_url },
+      { profilePic: uploadResponse.secure_url, username, bio },
       { new: true }
     );
 
