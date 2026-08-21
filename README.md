@@ -98,7 +98,7 @@ docker-compose up -d --build
 2. Access the application in your browser:
 
 ```
-http://localhost
+http://localhost:8080
 ```
 ---
 
@@ -172,7 +172,7 @@ docker-compose logs -f
 
 ### Once the backend and frontend containers are running, you can access the application in your browser:
 
-`Frontend: http://localhost`
+`Frontend: http://localhost:8080`
 
 
 You can now interact with the real-time chat app and start messaging!
